@@ -26,6 +26,20 @@ supabase_admin = create_client(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
 jwks_client = PyJWKClient(f"{SUPABASE_URL}/auth/v1/.well-known/jwks.json", cache_keys=True)
 
 api = FastAPI(title="Mentor-Studentapp")
+
+
+api.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://mentor-studentplatform-frontend.vercel.app",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 video_rooms: dict[str, dict[str, set[WebSocket]]] = {}
 video_rooms_lock = asyncio.Lock()
 
@@ -391,13 +405,3 @@ async def video_signaling(websocket: WebSocket, session_id: str):
                 await peer_socket.send_json({"type": "peer-left", "peerId": user_id})
 
 
-app = CORSMiddleware(
-    app=api,
-    allow_origins=[
-        "https://mentor-studentplatform-frontend.vercel.app",
-        "http://localhost:3000",
-        ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
