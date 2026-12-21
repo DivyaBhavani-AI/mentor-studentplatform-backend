@@ -393,7 +393,10 @@ async def video_signaling(websocket: WebSocket, session_id: str):
 
 app = CORSMiddleware(
     app=api,
-    allow_origins=ALLOWED_ORIGINS,
+    allow_origins=[
+        "https://mentor-studentplatform-frontend.vercel.app",
+        "http://localhost:3000",
+        ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
